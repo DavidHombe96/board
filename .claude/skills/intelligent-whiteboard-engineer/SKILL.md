@@ -320,4 +320,43 @@ Quando o utilizador pedir uma implementação:
 
 **Objetivo final:** construir uma aplicação Whiteboard profissional, escalável e inteligente, capaz de evoluir de um quadro de escrita simples para uma plataforma de criação, interpretação e organização de conhecimento com Inteligência Artificial.
 
+## 11. Commits
+
+Regras obrigatórias para todos os commits do projecto.
+
+### Língua e formato
+
+- Mensagens **sempre em inglês**.
+- Seguir [Conventional Commits](https://www.conventionalcommits.org/):
+
+```
+<type>(<optional scope>): <imperative summary, max ~72 chars>
+
+<optional body: explain why, not how>
+
+<optional footer: BREAKING CHANGE, issue refs>
+```
+
+- Resumo no imperativo e em minúsculas, sem ponto final: `add`, `fix`, `remove` (não `added`, `fixes`).
+- Tipos: `feat`, `fix`, `perf`, `refactor`, `style`, `test`, `docs`, `chore`, `build`, `ci`.
+- Âmbitos usados neste projecto: `drawing`, `canvas`, `toolbar`, `eraser`, `web`, `skill`, e os novos de cada fase (ex.: `storage`, `export`, `zoom`).
+
+Exemplos:
+
+```
+feat(eraser): add stroke eraser mode
+fix(web): load CanvasKit before rendering the board
+perf(canvas): render live stroke on the UI thread
+docs: update ROADMAP with phase 1 status
+```
+
+### Boas práticas
+
+- **Um commit = uma mudança lógica.** Se a descrição precisar de "and", dividir em dois commits.
+- **Cada commit compila:** correr `npx tsc --noEmit` antes de cada commit.
+- **Não fazer commits directamente na `main`.** Criar um branch por tarefa (`feat/zoom-pan`, `fix/web-canvaskit`), fazer merge por Pull Request e apagar o branch depois.
+- **Versões com tags semânticas por fase:** `v0.1.x` para a Fase 1, `v0.2.0` para a Fase 2, `v0.3.0` para a Fase 3, `v0.4.0` para a Fase 4. Correcções dentro de uma fase sobem o último número (`v0.1.1`). `v1.0.0` fica reservado para a publicação nas lojas.
+- **Nunca reescrever histórico que já foi enviado** (`push`) para o GitHub.
+- Usar `git add -p` quando um ficheiro tem mudanças de assuntos diferentes.
+
 ---
