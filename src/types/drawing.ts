@@ -2,6 +2,8 @@
 export interface DrawingPoint {
     x: number;
     y: number;
+    /** "Pressão" de 0 a 1 (stylus real ou simulada pela velocidade). */
+    p?: number;
 }
 
 export type DrawingTool = 'pen' | 'eraser';

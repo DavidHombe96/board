@@ -49,14 +49,14 @@ export function Toolbar({
                     <Pressable
                         onPress={() => setShowWidths(open => !open)}
                         accessibilityRole="button"
-                        accessibilityLabel="Espessura do marcador"
+                        accessibilityLabel="Espessura do giz"
                         hitSlop={6}
                     >
                         <WidthDot width={brushWidth} selected={showWidths} />
                     </Pressable>
                     <ToolButton
                         icon="pen"
-                        accessibilityLabel="Marcador"
+                        accessibilityLabel="Giz"
                         active={tool === 'pen'}
                         onPress={() => onToolChange('pen')}
                     />
