@@ -1,0 +1,7 @@
+# Normaliza quebras de linha no repositorio (LF); o git converte para o sistema local no checkout.
+* text=auto
+
+# Binarios
+*.png binary
+*.jpg binary
+*.ttf binary
