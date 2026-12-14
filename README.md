@@ -92,6 +92,10 @@ Pendências da Fase 1 e detalhe de cada fase em [docs/ROADMAP.md](docs/ROADMAP.m
 
 Regras completas em [`.claude/skills/intelligent-whiteboard-engineer/SKILL.md`](.claude/skills/intelligent-whiteboard-engineer/SKILL.md) (secção 11).
 
+## Licença
+
+Distribuído sob a licença [MIT](LICENSE).
+
 ## Autor
 
 **David Hombe** — [@DavidHombe96](https://github.com/DavidHombe96)
