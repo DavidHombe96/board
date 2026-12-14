@@ -30,6 +30,7 @@ export default function BoardScreen() {
                 tool={drawing.tool}
                 brushWidth={drawing.brushWidth}
                 onStrokeEnd={drawing.commitStroke}
+                onStrokesErase={drawing.removeStrokes}
             />
         </SafeAreaView>
     );

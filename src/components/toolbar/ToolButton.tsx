@@ -9,6 +9,8 @@ export const ICONS = {
     eraser: 'M9 20 L4.5 15.5 L14 6 L19.5 11.5 L11 20 Z M9.5 10.5 L15 16 M11 20 L20 20',
     undo: 'M9 14 L4 9 L9 4 M4 9 L14.5 9 A5.5 5.5 0 0 1 14.5 20 L11 20',
     redo: 'M15 14 L20 9 L15 4 M20 9 L9.5 9 A5.5 5.5 0 0 0 9.5 20 L13 20',
+    // Traço ondulado com um "x": apaga o traço inteiro.
+    strokeEraser: 'M3 13 C6 6 9 6 11 11 C12.5 14.5 14 15 16 12 M14.5 15.5 L20.5 21.5 M20.5 15.5 L14.5 21.5',
     trash: 'M4 7 L20 7 M9.5 3.5 L14.5 3.5 M6 7 L7 20 L17 20 L18 7 M10 11 L10 16 M14 11 L14 16',
 } as const;
 

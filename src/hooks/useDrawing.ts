@@ -19,6 +19,7 @@ interface DrawingState {
 
 type DrawingAction =
     | { type: 'commit'; points: DrawingPoint[] }
+    | { type: 'remove'; ids: string[] }
     | { type: 'undo' }
     | { type: 'redo' }
     | { type: 'clear' }
@@ -48,7 +49,7 @@ function commit(state: DrawingState, strokes: DrawingStroke[]): DrawingState {
 function reducer(state: DrawingState, action: DrawingAction): DrawingState {
     switch (action.type) {
         case 'commit': {
-            if (action.points.length === 0) return state;
+            if (action.points.length === 0 || state.tool === 'strokeEraser') return state;
             const style = getStrokeStyle(state.tool, state.brushWidth);
             const stroke: DrawingStroke = {
                 id: generateStrokeId(),
@@ -58,6 +59,13 @@ function reducer(state: DrawingState, action: DrawingAction): DrawingState {
                 tool: state.tool,
             };
             return commit(state, [...state.strokes, stroke]);
+        }
+        case 'remove': {
+            // Todos os traços apagados num só gesto = 1 passo no histórico.
+            const ids = new Set(action.ids);
+            const remaining = state.strokes.filter(stroke => !ids.has(stroke.id));
+            if (remaining.length === state.strokes.length) return state;
+            return commit(state, remaining);
         }
         case 'undo': {
             if (state.past.length === 0) return state;
@@ -96,6 +104,11 @@ export function useDrawing() {
         (points: DrawingPoint[]) => dispatch({ type: 'commit', points }),
         [],
     );
+    /** Remove traços inteiros (borracha de traço). */
+    const removeStrokes = useCallback(
+        (ids: string[]) => dispatch({ type: 'remove', ids }),
+        [],
+    );
     const undo = useCallback(() => dispatch({ type: 'undo' }), []);
     const redo = useCallback(() => dispatch({ type: 'redo' }), []);
     const clearCanvas = useCallback(() => dispatch({ type: 'clear' }), []);
@@ -107,6 +120,7 @@ export function useDrawing() {
         tool: state.tool,
         brushWidth: state.brushWidth,
         commitStroke,
+        removeStrokes,
         undo,
         redo,
         clearCanvas,

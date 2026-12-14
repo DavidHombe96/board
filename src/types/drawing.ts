@@ -6,7 +6,12 @@ export interface DrawingPoint {
     p?: number;
 }
 
-export type DrawingTool = 'pen' | 'eraser';
+/**
+ * - `pen`: giz
+ * - `eraser`: apaga a área por onde passa
+ * - `strokeEraser`: apaga o traço inteiro em que tocar
+ */
+export type DrawingTool = 'pen' | 'eraser' | 'strokeEraser';
 
 export interface DrawingStroke {
     id: string;
