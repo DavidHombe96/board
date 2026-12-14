@@ -1,56 +1,101 @@
-# Welcome to your Expo app 👋
+# Board
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**Quadro digital para escrever e desenhar com os dedos, com a sensação de giz numa ardósia.**
 
-## Get started
+Board é uma aplicação móvel (React Native + Expo) que transforma o ecrã num quadro de giz: escreves e desenhas à mão livre, apagas, desfazes e recomeças, sem atrasos. O objectivo é evoluir de um quadro simples para uma ferramenta que reconhece o que escreves e usa Inteligência Artificial para organizar as tuas ideias.
 
-1. Install dependencies
+> Estado: **Fase 1 (MVP) — v0.1.0**. Ver [roadmap](docs/ROADMAP.md).
 
-   ```bash
-   npm install
-   ```
+## Funcionalidades
 
-2. Start the app
+- **Escrita com os dedos** — o traço acompanha o dedo frame a frame (desenhado na thread de UI).
+- **Giz sobre ardósia** — traço com grão e largura variável: mais cheio devagar, mais fino depressa. Com caneta, usa a pressão real.
+- **Desfazer / Refazer** — incluindo limpar o quadro e apagar.
+- **Borracha com dois modos**
+  - *Apagar área*: apaga tudo por onde passa.
+  - *Apagar traço*: toca num traço e ele desaparece inteiro.
+- **Espessura do giz** — 5 tamanhos.
+- **Limpar quadro** — com possibilidade de desfazer.
 
-   ```bash
-   npx expo start
-   ```
+## Stack
 
-In the output, you'll find options to open the app in a
+| | |
+|---|---|
+| Framework | [Expo](https://expo.dev) SDK 58 · React Native 0.88 · React 19 · TypeScript |
+| Navegação | Expo Router (rotas em `src/app/`) |
+| Desenho | [@shopify/react-native-skia](https://shopify.github.io/react-native-skia/) |
+| Gestos | React Native Gesture Handler 3 |
+| Animação / UI thread | Reanimated 4 + Worklets |
+| Compilação | React Compiler activo |
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Como correr
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Requisitos: Node.js LTS e a app **Expo Go** no telemóvel (ou um emulador Android / simulador iOS).
 
 ```bash
-npm run reset-project
+git clone https://github.com/DavidHombe96/board.git
+cd board
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Lê o QR code com o Expo Go (Android) ou com a câmara (iOS). Se algum módulo nativo não estiver disponível no Expo Go, usa uma development build:
 
-### Other setup steps
+```bash
+npx expo run:android   # ou: npx expo run:ios
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+### Comandos úteis
 
-## Learn more
+```bash
+npx expo start -c      # arrancar limpando a cache do Metro
+npx tsc --noEmit       # verificar tipos
+npx expo lint          # lint
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+## Estrutura
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```
+src/
+  app/              # rotas (Expo Router)
+  components/
+    canvas/         # DrawingCanvas: gestos, traço ao vivo e traços terminados
+    toolbar/        # barra de ferramentas e ícones
+  hooks/            # useDrawing: estado do quadro e histórico (undo/redo)
+  utils/            # geometria do traço, textura do giz, deteção da borracha de traço
+  constants/        # cores, espessuras e afinação do giz (CHALK_CONFIG)
+  types/            # tipos do desenho
+docs/
+  ROADMAP.md        # estado de cada fase
+```
 
-## Join the community
+## Roadmap
 
-Join our community of developers creating universal apps.
+| Fase | Conteúdo | Estado |
+|---|---|---|
+| 1 — MVP | Escrita, undo/redo, borracha, espessura, limpar | 🟡 quase concluída |
+| 2 — Gestão de quadros | Auto save, vários quadros, exportar PNG, histórico, zoom e pan | Por iniciar |
+| 3 — Ferramentas inteligentes | Reconhecimento de escrita, formas e equações; templates | Por iniciar |
+| 4 — Inteligência Artificial | Assistente, resumos, conversão em diagramas, organização de notas | Por iniciar |
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Pendências da Fase 1 e detalhe de cada fase em [docs/ROADMAP.md](docs/ROADMAP.md).
+
+### Limitações conhecidas
+
+- A versão **web** ainda não funciona (o Skia precisa de carregar o CanvasKit antes do quadro).
+
+## Contribuir
+
+- Commits em **inglês**, no formato [Conventional Commits](https://www.conventionalcommits.org/) — ex.: `feat(eraser): add stroke eraser mode`.
+- Um branch por tarefa (`feat/...`, `fix/...`, `docs/...`) e merge por Pull Request.
+- Antes de cada commit: `npx tsc --noEmit`.
+
+Regras completas em [`.claude/skills/intelligent-whiteboard-engineer/SKILL.md`](.claude/skills/intelligent-whiteboard-engineer/SKILL.md) (secção 11).
+
+## Licença
+
+Distribuído sob a licença [MIT](LICENSE).
+
+## Autor
+
+**David Hombe** — [@DavidHombe96](https://github.com/DavidHombe96)
