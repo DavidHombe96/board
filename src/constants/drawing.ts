@@ -37,8 +37,8 @@ export const CHALK_CONFIG = {
     /** Largura relativa: w = base * (minScale + rangeScale * p). */
     minScale: 0.4,
     rangeScale: 0.9,
-    /** Fracção que a borracha apaga em cada passagem (deixa um ligeiro "fantasma"). */
-    eraserStrength: 0.9,
+    /** Fracção que a borracha apaga em cada passagem (1 = apaga tudo de uma vez). */
+    eraserStrength: 1,
     /** Opacidade da textura da ardósia. */
     boardGrainOpacity: 0.045,
 };

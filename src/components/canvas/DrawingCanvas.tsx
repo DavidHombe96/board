@@ -44,7 +44,7 @@ const ERASER_COLOR = `rgba(0, 0, 0, ${CHALK_CONFIG.eraserStrength})`;
  * - O traço tem largura variável: mais cheio devagar, mais fino depressa (ou pressão real com stylus).
  * - Todos os traços passam por uma máscara de grão fixa à ardósia, por isso o giz
  *   "agarra" a textura do quadro, como na realidade.
- * - A borracha apaga 90% em cada passagem, deixando o leve fantasma de um quadro apagado.
+ * - A borracha apaga completamente o giz por onde passa, numa só passagem.
  *
  * Desempenho:
  * - O traço activo vive em shared values e é desenhado na thread de UI.
