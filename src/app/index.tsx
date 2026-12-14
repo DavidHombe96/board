@@ -27,10 +27,9 @@ export default function BoardScreen() {
             />
             <DrawingCanvas
                 strokes={drawing.strokes}
-                currentStroke={drawing.currentStroke}
-                onStrokeStart={drawing.startStroke}
-                onStrokeMove={drawing.addPoint}
-                onStrokeEnd={drawing.finishStroke}
+                tool={drawing.tool}
+                brushWidth={drawing.brushWidth}
+                onStrokeEnd={drawing.commitStroke}
             />
         </SafeAreaView>
     );

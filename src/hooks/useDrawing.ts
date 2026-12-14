@@ -1,8 +1,8 @@
 import { useCallback, useReducer } from 'react';
 
-import { DRAWING_COLORS, DRAWING_CONFIG } from '../constants/drawing';
+import { DRAWING_CONFIG } from '../constants/drawing';
 import type { DrawingPoint, DrawingStroke, DrawingTool } from '../types/drawing';
-import { generateStrokeId } from '../utils/drawingUtils';
+import { generateStrokeId, getStrokeStyle } from '../utils/drawingUtils';
 
 /**
  * Estado do quadro.
@@ -11,7 +11,6 @@ import { generateStrokeId } from '../utils/drawingUtils';
  */
 interface DrawingState {
     strokes: DrawingStroke[];
-    currentStroke: DrawingStroke | null;
     past: DrawingStroke[][];
     future: DrawingStroke[][];
     tool: DrawingTool;
@@ -19,9 +18,7 @@ interface DrawingState {
 }
 
 type DrawingAction =
-    | { type: 'start'; point: DrawingPoint }
-    | { type: 'add'; point: DrawingPoint }
-    | { type: 'finish' }
+    | { type: 'commit'; points: DrawingPoint[] }
     | { type: 'undo' }
     | { type: 'redo' }
     | { type: 'clear' }
@@ -32,7 +29,6 @@ const MAX_HISTORY = 100;
 
 const initialState: DrawingState = {
     strokes: [],
-    currentStroke: null,
     past: [],
     future: [],
     tool: DRAWING_CONFIG.defaultTool,
@@ -44,7 +40,6 @@ function commit(state: DrawingState, strokes: DrawingStroke[]): DrawingState {
     return {
         ...state,
         strokes,
-        currentStroke: null,
         past: [...state.past, state.strokes].slice(-MAX_HISTORY),
         future: [],
     };
@@ -52,40 +47,23 @@ function commit(state: DrawingState, strokes: DrawingStroke[]): DrawingState {
 
 function reducer(state: DrawingState, action: DrawingAction): DrawingState {
     switch (action.type) {
-        case 'start': {
-            const isEraser = state.tool === 'eraser';
-            return {
-                ...state,
-                currentStroke: {
-                    id: generateStrokeId(),
-                    points: [action.point],
-                    color: isEraser ? DRAWING_COLORS.background : DRAWING_CONFIG.defaultColor,
-                    // A borracha é um pouco mais larga para ser confortável de usar.
-                    width: isEraser ? state.brushWidth * 3 : state.brushWidth,
-                    tool: state.tool,
-                },
+        case 'commit': {
+            if (action.points.length === 0) return state;
+            const style = getStrokeStyle(state.tool, state.brushWidth);
+            const stroke: DrawingStroke = {
+                id: generateStrokeId(),
+                points: action.points,
+                color: style.color,
+                width: style.width,
+                tool: state.tool,
             };
-        }
-        case 'add': {
-            if (!state.currentStroke) return state;
-            return {
-                ...state,
-                currentStroke: {
-                    ...state.currentStroke,
-                    points: [...state.currentStroke.points, action.point],
-                },
-            };
-        }
-        case 'finish': {
-            if (!state.currentStroke) return state;
-            return commit(state, [...state.strokes, state.currentStroke]);
+            return commit(state, [...state.strokes, stroke]);
         }
         case 'undo': {
             if (state.past.length === 0) return state;
             return {
                 ...state,
                 strokes: state.past[state.past.length - 1],
-                currentStroke: null,
                 past: state.past.slice(0, -1),
                 future: [...state.future, state.strokes],
             };
@@ -95,7 +73,6 @@ function reducer(state: DrawingState, action: DrawingAction): DrawingState {
             return {
                 ...state,
                 strokes: state.future[state.future.length - 1],
-                currentStroke: null,
                 past: [...state.past, state.strokes],
                 future: state.future.slice(0, -1),
             };
@@ -114,9 +91,11 @@ function reducer(state: DrawingState, action: DrawingAction): DrawingState {
 export function useDrawing() {
     const [state, dispatch] = useReducer(reducer, initialState);
 
-    const startStroke = useCallback((point: DrawingPoint) => dispatch({ type: 'start', point }), []);
-    const addPoint = useCallback((point: DrawingPoint) => dispatch({ type: 'add', point }), []);
-    const finishStroke = useCallback(() => dispatch({ type: 'finish' }), []);
+    /** Recebe o traço completo quando o dedo levanta. */
+    const commitStroke = useCallback(
+        (points: DrawingPoint[]) => dispatch({ type: 'commit', points }),
+        [],
+    );
     const undo = useCallback(() => dispatch({ type: 'undo' }), []);
     const redo = useCallback(() => dispatch({ type: 'redo' }), []);
     const clearCanvas = useCallback(() => dispatch({ type: 'clear' }), []);
@@ -125,12 +104,9 @@ export function useDrawing() {
 
     return {
         strokes: state.strokes,
-        currentStroke: state.currentStroke,
         tool: state.tool,
         brushWidth: state.brushWidth,
-        startStroke,
-        addPoint,
-        finishStroke,
+        commitStroke,
         undo,
         redo,
         clearCanvas,
